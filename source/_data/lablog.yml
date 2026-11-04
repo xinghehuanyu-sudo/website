@@ -6,6 +6,42 @@
 # status: completed | progress | note （可为空）
 # =====================================================
 
+- date: "2026-11-04"
+  title: 三种药物的差别第一次由药物本身解释
+  content: 萘普生、盐酸左氧氟沙星、右布洛芬进同一个 V3 网格跑完 400–700 nm，633 nm 转角与理论差 0.016%，峰顶落在 90° 的左右两侧正好对应右旋与左旋。结果解释两页成稿，1 g/mL 外推与合成 ORD 的口径一并写清。
+  type: 仿真
+  tags:
+    - COMSOL
+    - Chirality
+    - ORD
+  project: Chiral Molecule Detection
+  link: /post/把三种药放进同一束偏振光：COMSOL 手性旋光仿真记录/
+  status: completed
+
+- date: "2026-11-03"
+  title: 一条 360° 偏移被物理检查拦下
+  content: 萘普生首跑报出 360.04° 误差：出图脚本先对 180° 取模再沿波长 unwrap，长光程下 |θ| > 90° 就把整条曲线带进错误分支。改成用同次运行的 633 nm 解锚定分支，只重跑后处理即通过，失败图集原样留档。
+  type: 仿真
+  tags:
+    - COMSOL
+    - 后处理
+    - 数据校验
+  project: Chiral Molecule Detection
+  link:
+  status: completed
+
+- date: "2026-11-03"
+  title: 下一步拆成装置、药物实验与反演三阶段
+  content: 先做自动化旋转检偏器（角度重复 ≤ ±0.1°、单次扫描 ≤ 2 min 为目标），再按 ee 全范围配液并以 HPLC 手性柱真值为准，最后用 PLSR 加按批次 GroupKFold 做反演。计划里的指标全是验收目标，不是实测结果。
+  type: 科研
+  tags:
+    - 大创
+    - 实验设计
+    - 机器学习
+  project: Chiral Molecule Detection
+  link:
+  status: note
+
 - date: "2026-09-13"
   title: 明月浩空批量下载工具做完并开源
   content: 把 myhkw 免注册控制台的接口封装成了批量下载工具，歌手/专辑/关键词/歌单四种模式，Web 和命令行都能用；四平台自动换源，去重和时长过滤也一并处理了，代码已放到 GitHub。

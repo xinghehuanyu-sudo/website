@@ -49,3 +49,12 @@
   link: /post/从逆向接口到 Web 界面：我的明月浩空音乐批量下载工具/
   image:
   milestone: true
+
+- date: "2026-11"
+  title: 三药模拟 ORD 接入已验证模型
+  description: 萘普生、盐酸左氧氟沙星、右布洛芬的 Drude 合成比旋光度色散进入 V3 同一套网格：200 mm 光程下旋光角与理论差 0.016%，方向、大小与色散陡度的排序都与药物本身对得上。材料数据仍是仿真外推。
+  category: 科研
+  project: Chiral Molecule Detection
+  link: /post/把三种药放进同一束偏振光：COMSOL 手性旋光仿真记录/
+  image: /img/chiral/chiral-three-drug-panel.webp
+  milestone: true

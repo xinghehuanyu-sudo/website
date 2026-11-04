@@ -7,8 +7,8 @@
 # =====================================================
 
 - name: Chiral Molecule Detection
-  subtitle: COMSOL V3 圆柱对映体溶液模型
-  description: 基于 COMSOL 6.3 Wave Optics 建立三维圆柱对映体混合溶液模型；V3 已完成 400–800 nm 光谱计算及 7 组物理与数值验证，用于后续接入真实比旋光度与实验标定数据。
+  subtitle: COMSOL V3 模型与三药旋光仿真
+  description: 基于 COMSOL 6.3 Wave Optics 的三维圆柱对映体溶液模型；九月完成 400–800 nm 计算与 7 组物理验证，十一月把萘普生、盐酸左氧氟沙星、右布洛芬的模拟 ORD 色散接入同一网格，下一步是真实比旋光度标定与自动化检偏装置。
   status: In Progress
   started: 2026
   tags:
@@ -18,8 +18,9 @@
     - Chirality
     - Data Analysis
     - V3
+    - ORD
   image:
-  article:
+  article: /post/把三种药放进同一束偏振光：COMSOL 手性旋光仿真记录/
   github:
   demo:
   featured: true

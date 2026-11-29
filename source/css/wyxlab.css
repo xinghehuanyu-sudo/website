@@ -2615,14 +2615,15 @@ html[data-theme='dark'] .wyxlab-about {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.wyxai-bot-icon {
+.wyxai-avatar-icon {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
+  overflow: visible;
 }
 
 #wyxai-bubble.is-busy {
-  animation: wyxai-busy-float 1.3s ease-in-out infinite;
+  animation: wyxai-busy-float 1.6s ease-in-out infinite;
 }
 
 #wyxai-bubble.is-busy::after {
@@ -2632,19 +2633,30 @@ html[data-theme='dark'] .wyxlab-about {
   border: 2px solid rgba(73, 177, 245, 0.65);
   border-radius: 50%;
   pointer-events: none;
-  animation: wyxai-busy-ring 1.3s ease-out infinite;
+  animation: wyxai-busy-ring 1.6s ease-out infinite;
+}
+
+#wyxai-bubble.is-busy .wyxai-avatar-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wyxai-avatar-breathe 0.8s ease-in-out infinite;
 }
 
 #wyxai-bubble.is-busy .wyxai-eye {
   transform-box: fill-box;
   transform-origin: center;
-  animation: wyxai-busy-blink 1.3s ease-in-out infinite;
+  animation: wyxai-busy-blink 2.6s ease-in-out infinite;
 }
 
-#wyxai-bubble.is-busy .wyxai-antenna-tip {
+#wyxai-bubble.is-busy .wyxai-spark,
+#wyxai-bubble.is-busy .wyxai-spark-dot {
   transform-box: fill-box;
   transform-origin: center;
-  animation: wyxai-antenna-pulse 0.65s ease-in-out infinite alternate;
+  animation: wyxai-spark-twinkle 0.8s ease-in-out infinite alternate;
+}
+
+#wyxai-bubble.is-busy .wyxai-spark-dot {
+  animation-delay: -0.4s;
 }
 
 #wyxai-panel[aria-busy='true'] .wyxai-dot {
@@ -2654,7 +2666,7 @@ html[data-theme='dark'] .wyxlab-about {
 
 @keyframes wyxai-busy-float {
   0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 6px 18px rgba(47, 127, 209, 0.4); }
-  50% { transform: translateY(-5px) scale(1.04); box-shadow: 0 11px 24px rgba(47, 127, 209, 0.5); }
+  50% { transform: translateY(-4px) scale(1.035); box-shadow: 0 10px 23px rgba(47, 127, 209, 0.5); }
 }
 
 @keyframes wyxai-busy-ring {
@@ -2662,15 +2674,19 @@ html[data-theme='dark'] .wyxlab-about {
   to { transform: scale(1.35); opacity: 0; }
 }
 
-@keyframes wyxai-busy-blink {
-  0%, 35%, 100% { transform: scaleY(1); }
-  45%, 55% { transform: scaleY(0.2); }
-  70%, 90% { transform: scaleY(1); }
+@keyframes wyxai-avatar-breathe {
+  0%, 100% { transform: scale(1) rotate(-1deg); }
+  50% { transform: scale(1.055, 0.955) rotate(1deg); }
 }
 
-@keyframes wyxai-antenna-pulse {
-  from { transform: scale(0.85); opacity: 0.65; }
-  to { transform: scale(1.2); opacity: 1; }
+@keyframes wyxai-busy-blink {
+  0%, 42%, 48%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.15); }
+}
+
+@keyframes wyxai-spark-twinkle {
+  from { transform: scale(0.72) rotate(-12deg); opacity: 0.55; }
+  to { transform: scale(1.18) rotate(12deg); opacity: 1; }
 }
 
 @keyframes wyxai-dot-pulse {
@@ -2730,9 +2746,9 @@ html[data-theme='dark'] .wyxlab-about {
   color: #49b1f5;
 }
 
-.wyxai-header-icon .wyxai-bot-icon {
-  width: 20px;
-  height: 20px;
+.wyxai-header-icon .wyxai-avatar-icon {
+  width: 22px;
+  height: 22px;
 }
 
 .wyxai-title {
@@ -2924,16 +2940,20 @@ html[data-theme='dark'] .wyxai-msg a {
 [data-wyx-motion='off'] .wyxai-typing i { animation: none; opacity: 0.6; }
 [data-wyx-motion='off'] #wyxai-bubble,
 [data-wyx-motion='off'] #wyxai-bubble.is-busy,
+[data-wyx-motion='off'] #wyxai-bubble .wyxai-avatar-body,
 [data-wyx-motion='off'] #wyxai-bubble .wyxai-eye,
-[data-wyx-motion='off'] #wyxai-bubble .wyxai-antenna-tip,
+[data-wyx-motion='off'] #wyxai-bubble .wyxai-spark,
+[data-wyx-motion='off'] #wyxai-bubble .wyxai-spark-dot,
 [data-wyx-motion='off'] #wyxai-panel[aria-busy='true'] .wyxai-dot,
 [data-wyx-motion='off'] .wyxai-send { animation: none; transition: none; }
 [data-wyx-motion='off'] #wyxai-bubble.is-busy::after { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   #wyxai-bubble.is-busy,
+  #wyxai-bubble.is-busy .wyxai-avatar-body,
   #wyxai-bubble.is-busy .wyxai-eye,
-  #wyxai-bubble.is-busy .wyxai-antenna-tip,
+  #wyxai-bubble.is-busy .wyxai-spark,
+  #wyxai-bubble.is-busy .wyxai-spark-dot,
   #wyxai-panel[aria-busy='true'] .wyxai-dot { animation: none; }
   #wyxai-bubble.is-busy::after { display: none; }
 }

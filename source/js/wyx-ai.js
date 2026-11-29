@@ -22,17 +22,16 @@
     '这个网站是怎么搭起来的？'
   ];
 
-  var BOT_ICON = [
-    '<svg class="wyxai-bot-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">',
-    '<path d="M16 7V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-    '<circle class="wyxai-antenna-tip" cx="16" cy="3" r="2" fill="#ffd666"/>',
-    '<rect x="5" y="7" width="22" height="19" rx="7" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2"/>',
-    '<path d="M5 13H3v6h2M27 13h2v6h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-    '<circle class="wyxai-eye" cx="12" cy="14" r="1.8" fill="currentColor"/>',
-    '<circle class="wyxai-eye" cx="20" cy="14" r="1.8" fill="currentColor"/>',
-    '<circle cx="9" cy="18" r="1.4" fill="#ff9fb8"/>',
-    '<circle cx="23" cy="18" r="1.4" fill="#ff9fb8"/>',
-    '<path d="M12.5 19c1.6 1.8 5.4 1.8 7 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  var AVATAR_ICON = [
+    '<svg class="wyxai-avatar-icon" viewBox="0 0 36 36" aria-hidden="true" focusable="false">',
+    '<path class="wyxai-avatar-body" d="M18 3.5c5.2 0 13.5 7.7 13.5 14.1 0 6.3-5.9 11.2-12.6 11.2S5.4 24.5 5.4 18.3C5.4 12 13.4 3.5 18 3.5Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+    '<ellipse class="wyxai-eye" cx="13.8" cy="17" rx="1.5" ry="2.1" fill="currentColor"/>',
+    '<ellipse class="wyxai-eye" cx="22.2" cy="17" rx="1.5" ry="2.1" fill="currentColor"/>',
+    '<ellipse class="wyxai-cheek" cx="10.7" cy="20.3" rx="2" ry="1.1" fill="#ff9fb8" fill-opacity=".85"/>',
+    '<ellipse class="wyxai-cheek" cx="25.3" cy="20.3" rx="2" ry="1.1" fill="#ff9fb8" fill-opacity=".85"/>',
+    '<path class="wyxai-smile" d="M15.4 20.4c1.5 2.1 3.7 2.1 5.2 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    '<path class="wyxai-spark" d="m28.8 3.4 1.2 3.1 3.1 1.2-3.1 1.2-1.2 3.1-1.2-3.1-3.1-1.2 3.1-1.2Z" fill="#ffd666"/>',
+    '<circle class="wyxai-spark-dot" cx="6.4" cy="7.2" r="1.7" fill="#ffd666"/>',
     '</svg>'
   ].join('');
 
@@ -502,7 +501,7 @@
     bubble.title = 'AI 助手 · 问问博主的文章';
     bubble.setAttribute('aria-label', '打开 AI 助手');
     bubble.setAttribute('aria-expanded', 'false');
-    bubble.innerHTML = BOT_ICON;
+    bubble.innerHTML = AVATAR_ICON;
     bubble.addEventListener('click', function () { setOpen(!state().open); });
     root.appendChild(bubble);
 
@@ -513,7 +512,7 @@
 
     var header = el('header', 'wyxai-header');
     var headerIcon = el('span', 'wyxai-header-icon');
-    headerIcon.innerHTML = BOT_ICON;
+    headerIcon.innerHTML = AVATAR_ICON;
     header.appendChild(headerIcon);
     header.appendChild(el('span', 'wyxai-title', '实验室 AI 助手'));
     header.appendChild(el('span', 'wyxai-dot'));

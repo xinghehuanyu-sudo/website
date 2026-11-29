@@ -290,7 +290,8 @@
   }
 
   function renderContent(node, text) {
-    node.innerHTML = linkify(escapeHtml(text)).replace(/\n/g, '<br>');
+    var formatted = escapeHtml(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    node.innerHTML = linkify(formatted).replace(/\n/g, '<br>');
   }
 
   function messageNode(msg) {

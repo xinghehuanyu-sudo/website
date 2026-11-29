@@ -22,6 +22,20 @@
     '这个网站是怎么搭起来的？'
   ];
 
+  var BOT_ICON = [
+    '<svg class="wyxai-bot-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">',
+    '<path d="M16 7V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    '<circle class="wyxai-antenna-tip" cx="16" cy="3" r="2" fill="#ffd666"/>',
+    '<rect x="5" y="7" width="22" height="19" rx="7" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2"/>',
+    '<path d="M5 13H3v6h2M27 13h2v6h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    '<circle class="wyxai-eye" cx="12" cy="14" r="1.8" fill="currentColor"/>',
+    '<circle class="wyxai-eye" cx="20" cy="14" r="1.8" fill="currentColor"/>',
+    '<circle cx="9" cy="18" r="1.4" fill="#ff9fb8"/>',
+    '<circle cx="23" cy="18" r="1.4" fill="#ff9fb8"/>',
+    '<path d="M12.5 19c1.6 1.8 5.4 1.8 7 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    '</svg>'
+  ].join('');
+
   var STOP_GRAMS = {
     '什么': 1, '怎么': 1, '如何': 1, '可以': 1, '哪些': 1, '请问': 1, '博主': 1,
     '文章': 1, '介绍': 1, '一下': 1, '告诉': 1, '诉我': 1, '帮我': 1, '我想': 1,
@@ -325,6 +339,10 @@
   function setBusy(busy) {
     var st = state();
     st.busy = busy;
+    var bubble = document.getElementById('wyxai-bubble');
+    var panel = document.getElementById('wyxai-panel');
+    if (bubble) bubble.classList.toggle('is-busy', busy);
+    if (panel) panel.setAttribute('aria-busy', busy ? 'true' : 'false');
     var btn = document.querySelector('#wyxai-panel .wyxai-send');
     if (btn) {
       btn.innerHTML = busy
@@ -484,7 +502,7 @@
     bubble.title = 'AI 助手 · 问问博主的文章';
     bubble.setAttribute('aria-label', '打开 AI 助手');
     bubble.setAttribute('aria-expanded', 'false');
-    bubble.innerHTML = '<i class="fa-solid fa-robot" aria-hidden="true"></i>';
+    bubble.innerHTML = BOT_ICON;
     bubble.addEventListener('click', function () { setOpen(!state().open); });
     root.appendChild(bubble);
 
@@ -494,7 +512,9 @@
     panel.setAttribute('aria-label', 'AI 助手对话窗口');
 
     var header = el('header', 'wyxai-header');
-    header.appendChild(el('i', 'fa-solid fa-robot wyxai-header-icon'));
+    var headerIcon = el('span', 'wyxai-header-icon');
+    headerIcon.innerHTML = BOT_ICON;
+    header.appendChild(headerIcon);
     header.appendChild(el('span', 'wyxai-title', '实验室 AI 助手'));
     header.appendChild(el('span', 'wyxai-dot'));
     var spacer = el('span', 'wyxai-spacer');

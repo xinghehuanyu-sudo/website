@@ -58,3 +58,21 @@
   link: /post/把三种药放进同一束偏振光：COMSOL 手性旋光仿真记录/
   image: /img/chiral/chiral-three-drug-panel.webp
   milestone: true
+
+- date: "2026-11-29"
+  title: 宿舍小主机改成双系统家庭服务器
+  description: Ubuntu 26.04 + Win7 双系统，跑做种、NAS、看板与本地模型服务。两次 ntfs3 零填充事故（sparse 挂载 + qbt 的 DiskIOType 必须写字符串 Posix）、USB 自动挂起导致掉盘、Sandy Bridge 缺 BMI2 使 llama.cpp 非法指令，全部定位并记录。
+  category: 项目
+  project: Linux Server Lab
+  link: /post/一台2011年的小主机现在是我的家庭服务器/
+  image:
+  milestone: true
+
+- date: "2026-11-29"
+  title: 博客首页 AI 助手上线
+  description: 在保持仓库纯前端的前提下接入自建模型：构建期把全站文章目录压成 4.3 KB 进系统提示词，运行时从静态 search.xml 检索正文摘录，凭据只在服务端注入。系统提示词因此成为需要按缓存键管理的对象。
+  category: 网站
+  project: WYX LAB
+  link: /post/我给博客加了一个认识我的AI助手/
+  image:
+  milestone: true

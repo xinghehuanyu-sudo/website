@@ -2851,3 +2851,15 @@ html[data-theme='dark'] .wyxai-msg a {
 [data-wyx-motion='off'] .wyxai-typing i { animation: none; opacity: 0.6; }
 [data-wyx-motion='off'] #wyxai-bubble,
 [data-wyx-motion='off'] .wyxai-send { transition: none; }
+
+/* LaTeX output from the assistant (KaTeX is lazy-loaded by wyx-ai.js) */
+.wyxai-msg.has-math { overflow-x: hidden; }
+.wyxai-msg .katex { font-size: 1.03em; line-height: 1.5; }
+.wyxai-msg .katex-display {
+  margin: 0.45em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+.wyxai-msg .katex-display > .katex { text-align: initial; }
+.wyxai-msg .katex-error { color: var(--wyxlab-danger, #e06c75); }

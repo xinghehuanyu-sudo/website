@@ -13,6 +13,7 @@
   var SEND_TRUNC = 250;
   var EXCERPT_LEN = 450;
   var TIMEOUT_MS = 240000;
+  var KATEX_BASE = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 
   var CHIPS = [
     '博主在研究什么？',
@@ -38,6 +39,7 @@
         status: 'idle',
         entries: null,
         indexPromise: null,
+        mathPromise: null,
         controller: null,
         timedOut: false
       };
@@ -94,7 +96,8 @@
       '2. 只依据上面的目录、随问题附带的【参考资料】和对话历史回答。资料里没有的细节就直说不知道，并建议访客用站内搜索或查看归档，绝不编造。',
       '3. 提到某篇文章或页面时，附上它的站内链接路径（如 /post/xxx/）。',
       '4. 你是助手，不是博主本人，不要冒充博主的语气和经历。',
-      '5. 与博客无关的通用问题可以简短回答，但优先引导访客了解博主的内容。'
+      '5. 与博客无关的通用问题可以简短回答，但优先引导访客了解博主的内容。',
+      '6. 写公式或带单位的物理量时用 LaTeX：行内用 \\( ... \\)，独立成行用 \\[ ... \\]，例如 \\( \\lambda = 633\\,\\mathrm{nm} \\)、比旋光度 \\([\\alpha]_D^{20}\\)。不要用 Unicode 上标或纯文本拼公式。'
     );
     return lines.join('\n');
   }
@@ -224,6 +227,57 @@
     if (force || nearBottom) box.scrollTop = box.scrollHeight;
   }
 
+  /* ---------- LaTeX (lazy KaTeX, typeset only after streaming ends) ---------- */
+
+  function loadAsset(tag, src, attrs) {
+    return new Promise(function (resolve, reject) {
+      var node = document.createElement(tag);
+      Object.keys(attrs).forEach(function (k) { node[k] = attrs[k]; });
+      node.src = src; node.href = src;
+      node.onload = resolve;
+      node.onerror = function () { reject(new Error('failed: ' + src)); };
+      document.head.appendChild(node);
+    });
+  }
+
+  function ensureMath() {
+    var st = state();
+    if (!st.mathPromise) {
+      st.mathPromise = Promise.all([
+        loadAsset('link', KATEX_BASE + 'katex.min.css', { rel: 'stylesheet' }),
+        loadAsset('script', KATEX_BASE + 'katex.min.js', {})
+      ])
+        .then(function () { return loadAsset('script', KATEX_BASE + 'contrib/auto-render.min.js', {}); })
+        .then(function () { return true; })
+        .catch(function () { st.mathPromise = null; return false; });
+    }
+    return st.mathPromise;
+  }
+
+  function hasMath(text) {
+    return /\$\$|\$[^$\n]{1,300}\$|\\\(|\\\[/.test(String(text || ''));
+  }
+
+  function typeset(node, text) {
+    if (!node || !hasMath(text)) return;
+    ensureMath().then(function (ready) {
+      if (!ready || typeof window.renderMathInElement !== 'function') return;
+      try {
+        window.renderMathInElement(node, {
+          delimiters: [
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+        node.classList.add('has-math');
+      } catch (e) { /* keep the raw source readable */ }
+    });
+  }
+
   function linkify(escaped) {
     return escaped.replace(
       /(https?:\/\/[^\s<，。；）)"'、]+|\/(?:post|projects|lablog|timeline|about|archives|tags|categories)\/[^\s<，。；）)"'、]*)/g,
@@ -241,7 +295,7 @@
   function messageNode(msg) {
     var node = el('div', 'wyxai-msg ' + (msg.role === 'user' ? 'is-user' : 'is-bot') + (msg.error ? ' is-error' : ''));
     if (msg.role === 'user') node.textContent = msg.content;
-    else renderContent(node, msg.content);
+    else { renderContent(node, msg.content); typeset(node, msg.content); }
     return node;
   }
 
@@ -286,6 +340,7 @@
       botMsg.error = true;
     }
     renderContent(node, botMsg.content);
+    typeset(node, botMsg.content);
     setBusy(false);
     scrollMessages(false);
     var input = document.querySelector('#wyxai-panel textarea');

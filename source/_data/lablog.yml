@@ -6,6 +6,19 @@
 # status: completed | progress | note （可为空）
 # =====================================================
 
+- date: "2026-11-29"
+  title: 首页 AI 助手上线，回答真的来自我的文章
+  content: 全站文章目录在构建期压成 4.3 KB 进系统提示词，正文摘录运行时从静态 search.xml 按 bigram 打分取 450 字窗口；入口走 ai.wyxlab.top 反代到宿舍小主机，Key 只在服务端注入。缓存命中约 70 秒、冷启动超过 150 秒。顺手把输出接上 KaTeX，只在流结束后排版一次。
+  type: 网站
+  tags:
+    - AI
+    - llama.cpp
+    - Nginx
+    - 前端
+  project: WYX LAB
+  link: /post/我给博客加了一个认识我的AI助手/
+  status: completed
+
 - date: "2026-11-04"
   title: 三种药物的差别第一次由药物本身解释
   content: 萘普生、盐酸左氧氟沙星、右布洛芬进同一个 V3 网格跑完 400–700 nm，633 nm 转角与理论差 0.016%，峰顶落在 90° 的左右两侧正好对应右旋与左旋。结果解释两页成稿，1 g/mL 外推与合成 ORD 的口径一并写清。

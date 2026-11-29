@@ -1059,12 +1059,12 @@ inject:
   head:
     - <script>(function(){try{if(window.localStorage.getItem('wyx-motion')==='off'){document.documentElement.setAttribute('data-wyx-motion','off');}}catch(e){}})();</script>
     - <link rel="stylesheet" href="/css/intro-animation.css?v=20260906-pagination-title-fix">
-    - <link rel="stylesheet" href="/css/wyxlab.css?v=20261129-ai-geo-avatar">
+    - <link rel="stylesheet" href="/css/wyxlab.css?v=20261129-ai-tech-core">
   bottom:
     - <script src="/js/wyx-effects.js?v=20260913-motion-switch"></script>
     - <script src="/js/wyxlab.js?v=20260925-search-shortcut"></script>
     - <script src="/js/wyx-ai-knowledge.js"></script>
-    - <script src="/js/wyx-ai.js?v=20261129-ai-geo-avatar"></script>
+    - <script src="/js/wyx-ai.js?v=20261129-ai-tech-core"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work

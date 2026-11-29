@@ -2639,7 +2639,23 @@ html[data-theme='dark'] .wyxlab-about {
 #wyxai-bubble.is-busy .wyxai-avatar-body {
   transform-box: fill-box;
   transform-origin: center;
-  animation: wyxai-avatar-breathe 0.8s ease-in-out infinite;
+  animation: wyxai-core-pulse 1.2s ease-in-out infinite;
+}
+
+#wyxai-bubble.is-busy .wyxai-avatar-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wyxai-orbit-spin 6s linear infinite;
+}
+
+#wyxai-bubble.is-busy .wyxai-orbit-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wyxai-node-pulse 0.8s ease-in-out infinite alternate;
+}
+
+#wyxai-bubble.is-busy .wyxai-orbit-node + .wyxai-orbit-node {
+  animation-delay: -0.4s;
 }
 
 #wyxai-bubble.is-busy .wyxai-eye {
@@ -2648,15 +2664,8 @@ html[data-theme='dark'] .wyxlab-about {
   animation: wyxai-busy-blink 2.6s ease-in-out infinite;
 }
 
-#wyxai-bubble.is-busy .wyxai-spark,
-#wyxai-bubble.is-busy .wyxai-spark-dot {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: wyxai-spark-twinkle 0.8s ease-in-out infinite alternate;
-}
-
-#wyxai-bubble.is-busy .wyxai-spark-dot {
-  animation-delay: -0.4s;
+#wyxai-bubble.is-busy .wyxai-circuit {
+  animation: wyxai-circuit-pulse 1.2s ease-in-out infinite;
 }
 
 #wyxai-panel[aria-busy='true'] .wyxai-dot {
@@ -2674,19 +2683,28 @@ html[data-theme='dark'] .wyxlab-about {
   to { transform: scale(1.35); opacity: 0; }
 }
 
-@keyframes wyxai-avatar-breathe {
-  0%, 100% { transform: scale(1) rotate(-1deg); }
-  50% { transform: scale(1.055, 0.955) rotate(1deg); }
+@keyframes wyxai-core-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.045); opacity: 1; }
+}
+
+@keyframes wyxai-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wyxai-node-pulse {
+  from { transform: scale(0.65); opacity: 0.45; }
+  to { transform: scale(1.3); opacity: 1; }
+}
+
+@keyframes wyxai-circuit-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
 }
 
 @keyframes wyxai-busy-blink {
   0%, 42%, 48%, 100% { transform: scaleY(1); }
   45% { transform: scaleY(0.15); }
-}
-
-@keyframes wyxai-spark-twinkle {
-  from { transform: scale(0.72) rotate(-12deg); opacity: 0.55; }
-  to { transform: scale(1.18) rotate(12deg); opacity: 1; }
 }
 
 @keyframes wyxai-dot-pulse {
@@ -2941,9 +2959,10 @@ html[data-theme='dark'] .wyxai-msg a {
 [data-wyx-motion='off'] #wyxai-bubble,
 [data-wyx-motion='off'] #wyxai-bubble.is-busy,
 [data-wyx-motion='off'] #wyxai-bubble .wyxai-avatar-body,
+[data-wyx-motion='off'] #wyxai-bubble .wyxai-avatar-orbit,
+[data-wyx-motion='off'] #wyxai-bubble .wyxai-orbit-node,
 [data-wyx-motion='off'] #wyxai-bubble .wyxai-eye,
-[data-wyx-motion='off'] #wyxai-bubble .wyxai-spark,
-[data-wyx-motion='off'] #wyxai-bubble .wyxai-spark-dot,
+[data-wyx-motion='off'] #wyxai-bubble .wyxai-circuit,
 [data-wyx-motion='off'] #wyxai-panel[aria-busy='true'] .wyxai-dot,
 [data-wyx-motion='off'] .wyxai-send { animation: none; transition: none; }
 [data-wyx-motion='off'] #wyxai-bubble.is-busy::after { display: none; }
@@ -2951,9 +2970,10 @@ html[data-theme='dark'] .wyxai-msg a {
 @media (prefers-reduced-motion: reduce) {
   #wyxai-bubble.is-busy,
   #wyxai-bubble.is-busy .wyxai-avatar-body,
+  #wyxai-bubble.is-busy .wyxai-avatar-orbit,
+  #wyxai-bubble.is-busy .wyxai-orbit-node,
   #wyxai-bubble.is-busy .wyxai-eye,
-  #wyxai-bubble.is-busy .wyxai-spark,
-  #wyxai-bubble.is-busy .wyxai-spark-dot,
+  #wyxai-bubble.is-busy .wyxai-circuit,
   #wyxai-panel[aria-busy='true'] .wyxai-dot { animation: none; }
   #wyxai-bubble.is-busy::after { display: none; }
 }

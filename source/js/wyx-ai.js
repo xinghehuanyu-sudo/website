@@ -24,14 +24,14 @@
 
   var AVATAR_ICON = [
     '<svg class="wyxai-avatar-icon" viewBox="0 0 36 36" aria-hidden="true" focusable="false">',
-    '<path class="wyxai-avatar-body" d="M18 3.5c5.2 0 13.5 7.7 13.5 14.1 0 6.3-5.9 11.2-12.6 11.2S5.4 24.5 5.4 18.3C5.4 12 13.4 3.5 18 3.5Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
-    '<ellipse class="wyxai-eye" cx="13.8" cy="17" rx="1.5" ry="2.1" fill="currentColor"/>',
-    '<ellipse class="wyxai-eye" cx="22.2" cy="17" rx="1.5" ry="2.1" fill="currentColor"/>',
-    '<ellipse class="wyxai-cheek" cx="10.7" cy="20.3" rx="2" ry="1.1" fill="#ff9fb8" fill-opacity=".85"/>',
-    '<ellipse class="wyxai-cheek" cx="25.3" cy="20.3" rx="2" ry="1.1" fill="#ff9fb8" fill-opacity=".85"/>',
-    '<path class="wyxai-smile" d="M15.4 20.4c1.5 2.1 3.7 2.1 5.2 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
-    '<path class="wyxai-spark" d="m28.8 3.4 1.2 3.1 3.1 1.2-3.1 1.2-1.2 3.1-1.2-3.1-3.1-1.2 3.1-1.2Z" fill="#ffd666"/>',
-    '<circle class="wyxai-spark-dot" cx="6.4" cy="7.2" r="1.7" fill="#ffd666"/>',
+    '<path class="wyxai-avatar-orbit" d="M18 2.2 31.7 10.4v15.2L18 33.8 4.3 25.6V10.4Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-opacity=".35" stroke-dasharray="2.2 3"/>',
+    '<path class="wyxai-avatar-body" d="M18 4.2 29.2 10.7v11.6L18 29.8 6.8 22.3V10.7Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    '<path class="wyxai-circuit" d="M10.4 10.8h4v3.2M25.6 10.8h-4v3.2M10.4 23.2h4v-3.2M25.6 23.2h-4v-3.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity=".65" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<circle class="wyxai-orbit-node" cx="18" cy="2.2" r="1.6" fill="#8ce8ff"/>',
+    '<circle class="wyxai-orbit-node" cx="31.7" cy="25.6" r="1.6" fill="#8ce8ff"/>',
+    '<ellipse class="wyxai-eye" cx="13.8" cy="16.4" rx="1.45" ry="2" fill="currentColor"/>',
+    '<ellipse class="wyxai-eye" cx="22.2" cy="16.4" rx="1.45" ry="2" fill="currentColor"/>',
+    '<path class="wyxai-smile" d="M15.6 20.2h4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
     '</svg>'
   ].join('');
 

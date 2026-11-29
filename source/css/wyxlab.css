@@ -2709,6 +2709,8 @@ html[data-theme='dark'] .wyxlab-about {
 }
 
 .wyxai-msg {
+  flex: none;
+  min-width: 0;
   max-width: 88%;
   padding: 9px 12px;
   border-radius: var(--wyxlab-radius-md);
@@ -2853,7 +2855,6 @@ html[data-theme='dark'] .wyxai-msg a {
 [data-wyx-motion='off'] .wyxai-send { transition: none; }
 
 /* LaTeX output from the assistant (KaTeX is lazy-loaded by wyx-ai.js) */
-.wyxai-msg.has-math { overflow-x: hidden; }
 .wyxai-msg .katex { font-size: 1.03em; line-height: 1.5; }
 .wyxai-msg .katex-display {
   margin: 0.45em 0;

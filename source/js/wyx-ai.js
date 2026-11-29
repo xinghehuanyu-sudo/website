@@ -274,6 +274,7 @@
           ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
         });
         node.classList.add('has-math');
+        window.requestAnimationFrame(function () { scrollMessages(false); });
       } catch (e) { /* keep the raw source readable */ }
     });
   }

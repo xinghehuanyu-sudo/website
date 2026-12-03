@@ -263,6 +263,104 @@
     syncMotionButton(btn);
   }
 
+  /* ---------- Mobile drawer: keep theme tools reachable ----------
+     The floating right-side stack covers article text on phones. The
+     original controls stay in #rightside (theme events are delegated
+     there), and the drawer gets proxy buttons that click them. */
+  function mountMobileDrawerTools() {
+    var drawer = document.getElementById('sidebar-menus');
+    if (!drawer) return;
+
+    var mql = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+
+    function refresh(row) {
+      if (!row) return;
+
+      var themeBtn = row.querySelector('[data-wyx-action="theme"]');
+      if (themeBtn) {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var icon = themeBtn.querySelector('i');
+        var text = themeBtn.querySelector('.wyx-mobile-actions-text');
+        if (icon) icon.className = 'fa-solid ' + (dark ? 'fa-sun' : 'fa-moon');
+        if (text) text.textContent = dark ? '日间模式' : '夜间模式';
+        themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      }
+
+      var motionBtn = row.querySelector('[data-wyx-action="motion"]');
+      if (motionBtn) {
+        motionBtn.classList.toggle('is-off', motionOff());
+        motionBtn.setAttribute('aria-pressed', motionOff() ? 'false' : 'true');
+      }
+    }
+
+    function buildRow() {
+      var row = drawer.querySelector('.wyx-mobile-actions');
+      if (row) {
+        refresh(row);
+        return row;
+      }
+
+      row = el('div', 'wyx-mobile-actions');
+      row.appendChild(el('span', 'wyx-mobile-actions-title', '显示设置'));
+
+      var inner = el('div', 'wyx-mobile-actions-row');
+
+      var motion = el('button', null);
+      motion.type = 'button';
+      motion.dataset.wyxAction = 'motion';
+      motion.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>';
+      motion.appendChild(el('span', 'wyx-mobile-actions-text', '动态效果'));
+      motion.addEventListener('click', function () {
+        var target = document.getElementById('wyx-motion-toggle');
+        if (target) target.click();
+      });
+
+      var theme = el('button', null);
+      theme.type = 'button';
+      theme.dataset.wyxAction = 'theme';
+      theme.innerHTML = '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+      theme.appendChild(el('span', 'wyx-mobile-actions-text', '夜间模式'));
+      theme.addEventListener('click', function () {
+        var target = document.getElementById('darkmode');
+        if (target) target.click();
+        window.setTimeout(function () {
+          refresh(row);
+          if (drawer.classList.contains('open')) {
+            var mask = document.getElementById('menu-mask');
+            if (mask) mask.click();
+          }
+        }, 180);
+      });
+
+      inner.appendChild(motion);
+      inner.appendChild(theme);
+      row.appendChild(inner);
+      drawer.appendChild(row);
+      refresh(row);
+      return row;
+    }
+
+    function sync() {
+      if (mql && mql.matches) {
+        buildRow();
+      } else {
+        var row = drawer.querySelector('.wyx-mobile-actions');
+        if (row) row.remove();
+      }
+    }
+
+    sync();
+
+    if (mql && !window.__wyxMobileToolsBound) {
+      window.__wyxMobileToolsBound = true;
+      if (typeof mql.addEventListener === 'function') {
+        mql.addEventListener('change', sync);
+      } else if (typeof mql.addListener === 'function') {
+        mql.addListener(sync);
+      }
+    }
+  }
+
   function mount() {
     removeExisting();
     mountHero();
@@ -271,6 +369,7 @@
     mountNavBackHome();
     mountSpotlight();
     mountMotionToggle();
+    mountMobileDrawerTools();
     mountSearchShortcut();
   }
 

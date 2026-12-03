@@ -13,7 +13,7 @@
   --wyxlab-space-md: 16px;
   --wyxlab-space-lg: 24px;
   --wyxlab-space-xl: 32px;
-  --wyxlab-transition-fast: var(--wyxlab-transition-fast);
+  --wyxlab-transition-fast: 0.24s ease;
   --wyxlab-card-border: 1px solid rgba(28, 61, 90, 0.09);
   --wyxlab-card-border-hover: rgba(73, 177, 245, 0.5);
   --wyxlab-card-shadow: 0 6px 16px rgba(28, 61, 90, 0.06);
@@ -2988,3 +2988,533 @@ html[data-theme='dark'] .wyxai-msg a {
 }
 .wyxai-msg .katex-display > .katex { text-align: initial; }
 .wyxai-msg .katex-error { color: var(--wyxlab-danger, #e06c75); }
+
+/* =====================================================
+   Mobile experience layer (<= 768px)
+   One place for every small-screen rule: stacking fixes,
+   hero framing, compact entrance list, reading comfort and
+   touch targets. Desktop rules above stay untouched.
+   ===================================================== */
+
+@media (max-width: 768px) {
+  /* ---------- 1. Stacking: drawer must sit above the full-page hero ---------- */
+  /* intro-animation.css raises #page-header to 300 so the floating nav stays
+     on top; on phones the full-height hero then covers the slide-out menu
+     (mask 102 / drawer 103), making the hamburger look dead. */
+  #page-header {
+    z-index: 90;
+  }
+
+  #wyxai-root {
+    z-index: 101;
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* ---------- 2. Hero: calmer crop, stronger scrim behind the copy ---------- */
+  /* Phones crop the 16:9 artwork down to its bright core; a deeper scrim
+     keeps the copy legible and restores the "deep space" feel. */
+  #page-header:not(.not-top-img) {
+    --cover-art-overlay:
+      radial-gradient(circle at 50% 38%, rgba(3, 7, 14, 0.72), rgba(3, 7, 14, 0.42) 52%, rgba(2, 6, 13, 0.58)) !important;
+    background-position: center 38%;
+  }
+
+  #page-header.full_page #site-info {
+    top: 37%;
+  }
+
+  .wyxlab-hero-extra {
+    margin-top: 0.55rem;
+  }
+
+  .wyxlab-hero-tagline {
+    font-size: 0.86rem;
+    line-height: 1.7;
+  }
+
+  .wyxlab-hero-keywords {
+    margin-top: 0.3rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  #page-header.full_page #site_social_icons {
+    margin-top: 0.55rem;
+  }
+
+  #page-header #site_social_icons .social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin: 0 6px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  #page-header #site_social_icons .social-icon i {
+    color: #f4f7ff !important;
+    font-size: 1.02rem;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  /* ---------- 3. Section titles & rhythm ---------- */
+  .wyxlab-entrances {
+    margin-bottom: 18px;
+  }
+
+  .wyxlab-entrance-title,
+  .wyxlab-recent-logs-title,
+  .wyxlab-projects-heading,
+  .wyxlab-about-heading,
+  .wyxlab-lablog-year-title,
+  .wyxlab-timeline-year-title {
+    font-size: 1.14rem;
+    gap: 8px;
+  }
+
+  .wyxlab-entrance-title .wyxlab-entrance-sub,
+  .wyxlab-recent-logs-title span,
+  .wyxlab-projects-heading span,
+  .wyxlab-about-heading span {
+    font-size: 0.76rem;
+  }
+
+  /* Sticky nav is 60px tall; keep anchor targets clear of it. */
+  #article-container h1,
+  #article-container h2,
+  #article-container h3,
+  #article-container h4,
+  #article-container h5,
+  #article-container h6,
+  .wyxlab-entrance-title,
+  .wyxlab-recent-logs-title,
+  .wyxlab-projects-heading,
+  .wyxlab-about-heading {
+    scroll-margin-top: 76px;
+  }
+
+  /* ---------- 4. Entrance cards: two columns, then a compact list ---------- */
+  .wyxlab-lab-grid {
+    gap: 12px;
+  }
+
+  .wyxlab-lab-card {
+    padding: 15px 15px 13px;
+  }
+
+  .wyxlab-lab-desc {
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  /* ---------- 5. Reading cards ---------- */
+  .wyxlab-log-title {
+    font-size: 1rem;
+  }
+
+  .wyxlab-log-content {
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .wyxlab-project-desc,
+  .wyxlab-about-project-desc,
+  .wyxlab-about-milestone-desc,
+  .wyxlab-timeline-description {
+    font-size: 0.88rem;
+    line-height: 1.78;
+  }
+
+  .wyxlab-project-tags li,
+  .wyxlab-log-tags li,
+  .wyxlab-about-chips li,
+  .wyxlab-about-project-tags li {
+    padding: 3px 9px;
+    font-size: 0.76rem;
+  }
+
+  .wyxlab-project-status,
+  .wyxlab-log-status,
+  .wyxlab-about-status,
+  .wyxlab-timeline-milestone {
+    font-size: 0.74rem;
+    padding: 2px 10px;
+  }
+
+  /* ---------- 6. Touch targets ---------- */
+  .wyxlab-recent-logs-more,
+  .wyxlab-about-more,
+  .wyxlab-log-link,
+  .wyxlab-timeline-link {
+    min-height: 44px;
+    padding: 12px 2px;
+    font-size: 0.9rem;
+  }
+
+  .wyxlab-project-link {
+    min-height: 40px;
+    padding: 9px 14px;
+    font-size: 0.84rem;
+  }
+
+  .wyxlab-log-project,
+  .wyxlab-timeline-project,
+  .wyxlab-about-milestone-project {
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+
+  #pagination .page-number,
+  #pagination .extend {
+    min-width: 40px;
+    height: 40px;
+    line-height: 40px;
+  }
+
+  /* Whole post-title row becomes tappable instead of just the text line. */
+  .recent-post-info .post-title a,
+  .recent-post-info .article-title {
+    display: block;
+    padding: 2px 0;
+  }
+
+  /* ---------- 7. Article: tables and code stay inside the column ---------- */
+  /* Hexo wraps tables in .table-wrap; keep the table a real table (a
+     display:block table still paints its rows outside the box) and let the
+     wrapper own the horizontal scroll. */
+  #article-container table {
+    display: table;
+    max-width: none;
+  }
+
+  #article-container .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Butterfly hides the floating TOC with scale(0) alone; on phones the
+     zero-width box still lets its contents paint over the article edge.
+     Visibility makes the closed state unambiguous. */
+  #card-toc {
+    visibility: hidden;
+  }
+
+  #card-toc.open {
+    visibility: visible;
+  }
+
+  #article-container pre,
+  #article-container .highlight {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  #article-container img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* ---------- 8. Drawer menu: comfy rows, room for the tools card ---------- */
+  #sidebar-menus {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #sidebar-menus .menus_items {
+    margin: 16px 18px;
+    padding: 12px 13px;
+  }
+
+  #sidebar-menus .menus_items .site-page {
+    min-height: 44px;
+    padding: 10px 15px;
+    line-height: 1.45;
+    font-size: 1.04em;
+  }
+
+  #sidebar-menus .menus_items .site-page i:first-child {
+    width: 22px;
+    margin-right: 6px;
+    text-align: center;
+  }
+
+  #sidebar-menus .menus_items .menus_item_child .site-page {
+    min-height: 40px;
+    padding: 8px 15px 8px 40px;
+    font-size: 0.96em;
+  }
+
+  /* ---------- 9. Right-side floats: keep them out of the reading column ---------- */
+  #rightside.rightside-show {
+    opacity: 0.92;
+  }
+
+  #rightside-config,
+  #rightside-config-hide {
+    display: none !important;
+  }
+
+  #rightside > div > button,
+  #rightside > div > a {
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+    font-size: 15px;
+  }
+
+  /* ---------- 9b. Navbar buttons: real 44px touch targets ---------- */
+  #toggle-menu {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 4px;
+  }
+
+  #search-button {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  #search-button .site-page {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+
+  /* ---------- 10. Safe area ---------- */
+  #footer-wrap {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 520px) {
+  /* Hero copy: drop the line that repeats the subtitle. */
+  .wyxlab-hero-tagline {
+    display: none;
+  }
+
+  .wyxlab-hero-keywords {
+    margin-top: 0.45rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* Entrance cards become a compact icon + text list. */
+  .wyxlab-lab-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .wyxlab-lab-card {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 1px;
+    align-items: center;
+    padding: 12px 14px;
+  }
+
+  .wyxlab-lab-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin: 0;
+    justify-self: center;
+    font-size: 1.16rem;
+  }
+
+  .wyxlab-lab-name {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.98rem;
+  }
+
+  .wyxlab-lab-desc {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  /* About profile: avatar beside the intro instead of a lonely full row. */
+  .wyxlab-about-profile,
+  .wyxlab-about-profile.has-education {
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 12px;
+    align-items: start;
+    padding: 18px 16px;
+  }
+
+  .wyxlab-about-avatar-wrap {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .wyxlab-about-intro {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .wyxlab-about-education {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .wyxlab-about-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+  }
+
+  .wyxlab-about-name {
+    font-size: 1.2rem;
+  }
+
+  .wyxlab-about-lead {
+    font-size: 0.94rem;
+  }
+
+  /* Project cards without cover art: drop the empty placeholder band. */
+  .wyxlab-project-media:has(.wyxlab-project-placeholder) {
+    display: none;
+  }
+
+  .wyxlab-project-media,
+  .wyxlab-project-card.is-featured .wyxlab-project-media {
+    height: 112px;
+  }
+
+  /* Timeline: give the rail breathing room from the screen edge. */
+  .wyxlab-timeline-list {
+    padding-left: 6px;
+  }
+
+  .wyxlab-timeline-item {
+    padding-bottom: 22px;
+  }
+
+  .wyxlab-timeline-date {
+    padding-left: 24px;
+  }
+
+  .wyxlab-timeline-body {
+    padding-left: 24px;
+  }
+}
+
+/* ---------- AI panel on phones: never under the nav, never past the URL bar ---------- */
+@media (max-width: 768px) {
+  #wyxai-panel {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    height: calc(100vh - 150px);
+    height: calc(100dvh - 150px);
+    max-height: 680px;
+    border-radius: var(--wyxlab-radius-md);
+  }
+
+  .wyxai-form textarea {
+    font-size: 16px; /* stops iOS from zooming the whole page on focus */
+  }
+
+  .wyxai-msg {
+    font-size: 14.5px;
+  }
+
+  .wyxai-chip {
+    min-height: 36px;
+    padding: 8px 14px;
+  }
+
+  .wyxai-send {
+    width: 42px;
+    height: 42px;
+  }
+
+  .wyxai-head-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ---------- Mobile "display settings" card inside the drawer ---------- */
+.wyx-mobile-actions {
+  margin: 0 20px 20px;
+  padding: 14px 15px;
+  border-radius: 10px;
+  background: var(--sidebar-menu-bg, var(--card-bg));
+  box-shadow: 0 0 1px 1px rgba(7, 17, 27, 0.05);
+}
+
+.wyx-mobile-actions-title {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--second-text);
+}
+
+.wyx-mobile-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.wyx-mobile-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgba(73, 177, 245, 0.32);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--font-color);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.wyx-mobile-actions button i {
+  width: 18px;
+  text-align: center;
+  color: var(--theme-color, #49b1f5);
+}
+
+.wyx-mobile-actions-text {
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+}
+
+.wyx-mobile-actions button.is-off {
+  opacity: 0.5;
+}
+
+html[data-theme='dark'] .wyx-mobile-actions {
+  box-shadow: 0 0 1px 1px rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme='dark'] .wyx-mobile-actions button {
+  border-color: rgba(73, 177, 245, 0.4);
+}

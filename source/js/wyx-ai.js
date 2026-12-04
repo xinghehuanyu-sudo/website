@@ -1,18 +1,22 @@
 /**
  * WYX LAB — homepage AI assistant
- * Floating bubble + chat panel. Talks to the owner's self-hosted
- * llama-server through an HTTPS reverse proxy (key injected server-side).
- * Knowledge: build-time catalog (wyx-ai-knowledge.js) + on-demand
- * excerpts retrieved from the static search.xml. PJAX-safe.
+ * Floating bubble + chat panel. Talks to Zhipu BigModel (GLM-4.7-Flash)
+ * through the ai.wyxlab.top HTTPS reverse proxy (API key injected
+ * server-side, never shipped to the browser). Knowledge: build-time
+ * catalog (wyx-ai-knowledge.js) + on-demand excerpts retrieved from the
+ * static search.xml. PJAX-safe.
  */
 (function () {
   'use strict';
 
   var API_BASE = 'https://ai.wyxlab.top/v1';
+  var MODEL = 'glm-4.7-flash';
   var MAX_HISTORY = 4;
   var SEND_TRUNC = 250;
   var EXCERPT_LEN = 450;
-  var TIMEOUT_MS = 240000;
+  var TIMEOUT_MS = 120000;
+  var RETRY_429 = 2;
+  var RETRY_DELAY_MS = 6000;
   var KATEX_BASE = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 
   var CHIPS = [
@@ -401,57 +405,70 @@
         if (st.controller) st.controller.abort();
       }, TIMEOUT_MS);
 
-      return fetch(conf.base + '/chat/completions', {
-        method: 'POST',
-        headers: headers,
-        signal: st.controller.signal,
-        body: JSON.stringify({
-          model: 'minicpm',
-          messages: apiMessages(text, ref),
-          stream: true,
-          max_tokens: 512,
-          temperature: 0.6,
-          chat_template_kwargs: { enable_thinking: false }
-        })
-      }).then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        setStatus('ok');
-        var reader = res.body.getReader();
-        var decoder = new TextDecoder();
-        var buffer = '';
-        var started = false;
+      function attempt(triesLeft) {
+        return fetch(conf.base + '/chat/completions', {
+          method: 'POST',
+          headers: headers,
+          signal: st.controller.signal,
+          body: JSON.stringify({
+            model: MODEL,
+            messages: apiMessages(text, ref),
+            stream: true,
+            max_tokens: 512,
+            temperature: 0.6,
+            thinking: { type: 'disabled' }
+          })
+        }).then(function (res) {
+          // Free-tier flash models shed load with HTTP 429; back off and retry.
+          if (res.status === 429 && triesLeft > 0) {
+            return new Promise(function (resolve) {
+              window.setTimeout(resolve, RETRY_DELAY_MS);
+            }).then(function () {
+              if (st.controller && st.controller.signal.aborted) throw new Error('aborted-retry');
+              return attempt(triesLeft - 1);
+            });
+          }
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          setStatus('ok');
+          var reader = res.body.getReader();
+          var decoder = new TextDecoder();
+          var buffer = '';
+          var started = false;
 
-        function pump() {
-          return reader.read().then(function (chunk) {
-            if (chunk.done) return;
-            buffer += decoder.decode(chunk.value, { stream: true });
-            var idx;
-            while ((idx = buffer.indexOf('\n')) >= 0) {
-              var line = buffer.slice(0, idx).trim();
-              buffer = buffer.slice(idx + 1);
-              if (line.indexOf('data:') !== 0) continue;
-              var payload = line.slice(5).trim();
-              if (payload === '[DONE]') continue;
-              try {
-                var json = JSON.parse(payload);
-                var choice = json.choices && json.choices[0];
-                var delta = choice && choice.delta && choice.delta.content;
-                if (delta) {
-                  if (!started) { started = true; node.innerHTML = ''; }
-                  botMsg.content += delta;
-                  renderContent(node, botMsg.content);
-                  scrollMessages(false);
-                }
-              } catch (e) { /* partial SSE frame, ignore */ }
-            }
-            return pump();
+          function pump() {
+            return reader.read().then(function (chunk) {
+              if (chunk.done) return;
+              buffer += decoder.decode(chunk.value, { stream: true });
+              var idx;
+              while ((idx = buffer.indexOf('\n')) >= 0) {
+                var line = buffer.slice(0, idx).trim();
+                buffer = buffer.slice(idx + 1);
+                if (line.indexOf('data:') !== 0) continue;
+                var payload = line.slice(5).trim();
+                if (payload === '[DONE]') continue;
+                try {
+                  var json = JSON.parse(payload);
+                  var choice = json.choices && json.choices[0];
+                  var delta = choice && choice.delta && choice.delta.content;
+                  if (delta) {
+                    if (!started) { started = true; node.innerHTML = ''; }
+                    botMsg.content += delta;
+                    renderContent(node, botMsg.content);
+                    scrollMessages(false);
+                  }
+                } catch (e) { /* partial SSE frame, ignore */ }
+              }
+              return pump();
+            });
+          }
+          return pump().then(function () {
+            window.clearTimeout(timer);
+            finishStream(botMsg, node, '');
           });
-        }
-        return pump().then(function () {
-          window.clearTimeout(timer);
-          finishStream(botMsg, node, '');
         });
-      }).catch(function (err) {
+      }
+
+      return attempt(RETRY_429).catch(function (err) {
         window.clearTimeout(timer);
         if (st.controller && st.controller.signal.aborted && !st.timedOut) {
           finishStream(botMsg, node, botMsg.content ? '\n（已停止）' : '（已停止）');
@@ -459,9 +476,14 @@
         }
         setStatus('err');
         botMsg.error = true;
-        var note = st.timedOut
-          ? '（回答超时：小主机算力有限，可能正在忙。请稍后再试，或直接用导航栏的站内搜索。）'
-          : '（助手暂时不在线：博主的小主机可能关机了，或网络波动。你可以先用导航栏的站内搜索找文章。）';
+        var note;
+        if (st.timedOut) {
+          note = '（回答超时：助手服务可能正忙。请稍后再试，或直接用导航栏的站内搜索。）';
+        } else if (err && err.message === 'HTTP 429') {
+          note = '（助手正忙：免费通道排队的人有点多。请稍等片刻再问，或先用导航栏的站内搜索。）';
+        } else {
+          note = '（助手暂时不在线：服务波动或过载。你可以先用导航栏的站内搜索找文章。）';
+        }
         botMsg.content = botMsg.content ? botMsg.content + '\n' + note : note;
         renderContent(node, botMsg.content);
         setBusy(false);
@@ -572,7 +594,7 @@
     });
     panel.appendChild(form);
 
-    panel.appendChild(el('p', 'wyxai-note', '博主的小主机本地模型驱动 · 回答仅供参考'));
+    panel.appendChild(el('p', 'wyxai-note', '智谱 GLM-4.7-Flash 驱动 · 回答仅供参考'));
     root.appendChild(panel);
 
     document.addEventListener('keydown', function (e) {
